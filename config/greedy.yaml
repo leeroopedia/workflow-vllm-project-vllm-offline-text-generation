@@ -1,0 +1,17 @@
+# Greedy decoding configuration
+# Deterministic output with temperature=0.0
+
+engine:
+  model: "facebook/opt-125m"
+  tensor_parallel_size: 1
+  dtype: "auto"
+
+sampling:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 128
+
+prompts:
+  - "The meaning of life is"
+  - "In the year 2050, technology will"
+  - "The most important scientific discovery was"

@@ -1,0 +1,30 @@
+# Default configuration for offline text generation
+# Override any setting via CLI flags or a custom config file.
+
+engine:
+  model: "facebook/opt-125m"         # HuggingFace model ID or local path
+  tensor_parallel_size: 1            # Number of GPUs for tensor parallelism
+  dtype: "auto"                      # Model dtype: auto, float16, bfloat16
+  quantization: null                 # Quantization: null, awq, gptq, fp8
+  gpu_memory_utilization: 0.9        # Fraction of GPU memory for KV cache
+  max_model_len: null                # Override max context length (null = model default)
+  trust_remote_code: false           # Allow custom model code from HuggingFace
+  enforce_eager: false               # Disable CUDA graph capture
+  seed: 0                            # Random seed for reproducibility
+
+sampling:
+  temperature: 0.8                   # 0.0 = greedy, higher = more random
+  top_p: 0.95                        # Nucleus sampling threshold
+  top_k: -1                          # Top-k filtering (-1 = disabled)
+  max_tokens: 256                    # Maximum output tokens per request
+  stop: []                           # Stop sequences (e.g., ["\n\n", "END"])
+  seed: null                         # Per-request random seed
+  frequency_penalty: 0.0             # Penalize frequent tokens
+  presence_penalty: 0.0              # Penalize tokens already present
+  repetition_penalty: 1.0            # Repetition penalty (1.0 = no penalty)
+
+prompts:
+  - "Hello, my name is"
+  - "The president of the United States is"
+  - "The capital of France is"
+  - "The future of AI is"
